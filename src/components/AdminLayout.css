@@ -1,0 +1,156 @@
+.admin-layout {
+  min-height: 100vh;
+}
+
+.admin-sider {
+  background: #001529;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.admin-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #002140;
+  border-bottom: 1px solid #001529;
+}
+
+.admin-logo-text {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.admin-menu {
+  border-right: none;
+  background: #001529;
+}
+
+.admin-menu .ant-menu-item {
+  margin: 4px 8px;
+  border-radius: 6px;
+}
+
+.admin-menu .ant-menu-item-selected {
+  background: #1890ff !important;
+}
+
+.admin-menu .ant-menu-item:hover {
+  background: #1890ff !important;
+  opacity: 0.8;
+}
+
+.admin-header {
+  background: #fff;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-header-left {
+  display: flex;
+  align-items: center;
+}
+
+.admin-trigger {
+  font-size: 18px;
+  color: #666;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.admin-trigger:hover {
+  background: #f5f5f5;
+  color: #1890ff;
+}
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+}
+
+.admin-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-user-info:hover {
+  background: #f5f5f5;
+}
+
+.admin-avatar {
+  background: #1890ff;
+  border: 2px solid #f0f0f0;
+}
+
+.admin-user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-username {
+  font-weight: 600;
+  color: #262626;
+  font-size: 14px;
+}
+
+.admin-role {
+  color: #666;
+  font-size: 12px;
+}
+
+.admin-content {
+  background: #f5f5f5;
+  min-height: calc(100vh - 64px);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.admin-content-wrapper {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .admin-header {
+    padding: 0 16px;
+  }
+  
+  .admin-content {
+    padding: 16px;
+  }
+  
+  .admin-user-details {
+    display: none;
+  }
+  
+  .admin-user-info {
+    padding: 8px;
+  }
+}
+
+/* Animation for layout transitions */
+.admin-layout {
+  transition: all 0.3s ease;
+}
+
+.admin-sider {
+  transition: all 0.3s ease;
+}
+
+.admin-content {
+  transition: all 0.3s ease;
+} 

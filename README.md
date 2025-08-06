@@ -1,70 +1,251 @@
-# Getting Started with Create React App
+# Client Art Gallery
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern art gallery website with a separate admin backend system for managing artworks and artists.
 
-## Available Scripts
+## 🎨 Features
 
-In the project directory, you can run:
+### Frontend (Public Gallery)
+- **Home Page**: Featured artworks and gallery introduction
+- **Gallery**: Browse and filter artworks by category, artist, and status
+- **Artists**: View artist profiles and their works
+- **About**: Gallery information and story
+- **Contact**: Contact form and location details
+- **Responsive Design**: Mobile-friendly interface
 
-### `npm start`
+### Backend (Admin System)
+- **Authentication**: Secure JWT-based admin login
+- **Dashboard**: Analytics and statistics overview
+- **Artwork Management**: CRUD operations for artworks
+- **Artist Management**: CRUD operations for artists
+- **File Upload**: Image upload support
+- **RESTful API**: Clean API endpoints
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🏗️ Architecture
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+client-art/
+├── src/                    # Frontend React app
+│   ├── components/         # Reusable components
+│   ├── pages/             # Page components
+│   ├── assets/            # Images and styles
+│   └── utils/             # Utility functions
+├── backend/               # Backend Node.js API
+│   ├── routes/            # API route handlers
+│   ├── middleware/        # Authentication & upload middleware
+│   ├── uploads/           # File upload directory
+│   └── config/            # Configuration files
+└── public/                # Static assets
+```
 
-### `npm test`
+## 🚀 Getting Started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
 
-### `npm run build`
+### Frontend Setup
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Install dependencies:
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Start the development server:
+```bash
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The frontend will run on `http://localhost:3000`
 
-### `npm run eject`
+### Backend Setup
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Navigate to the backend directory:
+```bash
+cd backend
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. Install dependencies:
+```bash
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. Create environment file:
+```bash
+# Copy config.env.example to config.env and update values
+PORT=5000
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+NODE_ENV=development
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. Start the backend server:
+```bash
+npm run dev
+```
 
-## Learn More
+The backend API will run on `http://localhost:5000`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔐 Admin Access
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Default Credentials
+- **Username**: `admin`
+- **Password**: `password`
 
-### Code Splitting
+### Admin Routes
+- `/admin/login` - Admin login page
+- `/admin/dashboard` - Dashboard with statistics
+- `/admin/artworks` - Artwork management (coming soon)
+- `/admin/artists` - Artist management (coming soon)
+- `/admin/settings` - Settings (coming soon)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📡 API Endpoints
 
-### Analyzing the Bundle Size
+### Authentication
+- `POST /api/auth/login` - Admin login
+- `GET /api/auth/verify` - Verify JWT token
+- `POST /api/auth/logout` - Logout
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Artworks
+- `GET /api/artworks` - Get all artworks (public)
+- `GET /api/artworks/:id` - Get single artwork (public)
+- `POST /api/artworks` - Create artwork (admin only)
+- `PUT /api/artworks/:id` - Update artwork (admin only)
+- `DELETE /api/artworks/:id` - Delete artwork (admin only)
 
-### Making a Progressive Web App
+### Artists
+- `GET /api/artists` - Get all artists (public)
+- `GET /api/artists/:id` - Get single artist (public)
+- `POST /api/artists` - Create artist (admin only)
+- `PUT /api/artists/:id` - Update artist (admin only)
+- `DELETE /api/artists/:id` - Delete artist (admin only)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Admin Dashboard
+- `GET /api/admin/dashboard` - Get dashboard statistics
+- `GET /api/admin/activity` - Get recent activity
+- `GET /api/admin/monthly-stats` - Get monthly statistics
+- `GET /api/admin/quick-stats` - Get quick statistics
 
-### Advanced Configuration
+## 🛠️ Technologies Used
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Frontend
+- **React** - UI library
+- **Ant Design** - Component library
+- **React Router** - Routing
+- **@ant-design/plots** - Charts and visualizations
 
-### Deployment
+### Backend
+- **Node.js** - Runtime environment
+- **Express** - Web framework
+- **JWT** - Authentication
+- **Multer** - File upload handling
+- **bcryptjs** - Password hashing
+- **CORS** - Cross-origin resource sharing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 📁 Project Structure
 
-### `npm run build` fails to minify
+### Frontend Structure
+```
+src/
+├── components/           # Reusable UI components
+│   ├── Header.js        # Navigation header
+│   ├── Footer.js        # Site footer
+│   ├── AdminLayout.js   # Admin panel layout
+│   └── ...
+├── pages/               # Page components
+│   ├── Home.js          # Home page
+│   ├── Gallery.js       # Artwork gallery
+│   ├── ArtistList.js    # Artists listing
+│   ├── AdminLogin.js    # Admin login
+│   ├── AdminDashboard.js # Admin dashboard
+│   └── ...
+├── assets/              # Static assets
+│   ├── styles/          # CSS and theme files
+│   └── images/          # Image assets
+└── utils/               # Utility functions
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Backend Structure
+```
+backend/
+├── routes/              # API route handlers
+│   ├── auth.js          # Authentication routes
+│   ├── artworks.js      # Artwork routes
+│   ├── artists.js       # Artist routes
+│   └── admin.js         # Admin routes
+├── middleware/          # Custom middleware
+│   ├── auth.js          # Authentication middleware
+│   └── upload.js        # File upload middleware
+├── uploads/             # File upload directory
+├── config/              # Configuration files
+└── server.js            # Main server file
+```
+
+## 🔧 Development
+
+### Running Both Frontend and Backend
+
+1. **Terminal 1** - Start the backend:
+```bash
+cd backend
+npm run dev
+```
+
+2. **Terminal 2** - Start the frontend:
+```bash
+npm start
+```
+
+### Environment Variables
+
+Create a `config.env` file in the backend directory:
+```env
+PORT=5000
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+NODE_ENV=development
+```
+
+## 🚀 Deployment
+
+### Frontend Deployment
+The React app can be deployed to:
+- Vercel
+- Netlify
+- AWS S3 + CloudFront
+- GitHub Pages
+
+### Backend Deployment
+The Node.js API can be deployed to:
+- Heroku
+- AWS EC2
+- DigitalOcean
+- Railway
+
+## 🔒 Security Considerations
+
+- Change default admin credentials in production
+- Use environment variables for sensitive data
+- Implement rate limiting
+- Add input validation
+- Use HTTPS in production
+- Regular security updates
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🆘 Support
+
+For support and questions:
+- Create an issue in the repository
+- Contact the development team
+
+---
+
+**Note**: This is a development version. For production use, implement proper database integration, security measures, and error handling.

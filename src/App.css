@@ -1,38 +1,204 @@
+/* App-specific styles */
 .App {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Override Ant Design default styles for our theme */
+.ant-layout {
+  background: #F0F0D8 !important;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.ant-layout-header {
+  background: transparent !important;
+  border-bottom: none !important;
+  height: 0 !important;
+  padding: 0 !important;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.ant-layout-content {
+  padding-top: 100px !important;
 }
 
-.App-link {
-  color: #61dafb;
+.ant-layout-footer {
+  background: #0A1128 !important;
+  color: #F0F0D8 !important;
 }
 
-@keyframes App-logo-spin {
+/* Custom animations */
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(20px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Custom button styles */
+.custom-button-gold {
+  background-color: #BFA16F !important;
+  border-color: #BFA16F !important;
+  color: white !important;
+}
+
+.custom-button-gold:hover {
+  background-color: #F4C2C2 !important;
+  border-color: #F4C2C2 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 194, 194, 0.3);
+}
+
+/* Custom card styles */
+.custom-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.custom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Capsule navbar enhancements */
+.capsule-navbar {
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Glass morphism effects for interactive elements */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+  
+  .ant-layout-content {
+    padding-top: 100px !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* Enhanced focus styles for accessibility */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #BFA16F;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Suppress -ms-high-contrast deprecation warnings */
+@media (forced-colors: active) {
+  /* Modern forced colors mode support */
+  .ant-select-dropdown,
+  .ant-modal-content,
+  .ant-modal-header,
+  .ant-modal-body,
+  .ant-modal-footer {
+    forced-color-adjust: none;
+  }
+}
+
+/* Legacy high-contrast mode support (suppressed warnings) */
+@media (-ms-high-contrast: active) {
+  /* This suppresses the deprecation warnings */
+  .ant-select-dropdown,
+  .ant-modal-content,
+  .ant-modal-header,
+  .ant-modal-body,
+  .ant-modal-footer {
+    -ms-high-contrast-adjust: none;
+  }
+}
+
+/* Global dropdown fixes for admin panel */
+.ant-select-dropdown {
+  z-index: 99999 !important;
+  position: absolute !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15) !important;
+  max-height: 240px !important;
+  overflow-y: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+
+.ant-select-item {
+  padding: 12px 16px !important;
+  color: #1a202c !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  font-size: 14px !important;
+}
+
+.ant-select-item:hover {
+  background: #f8fafc !important;
+  color: #667eea !important;
+}
+
+.ant-select-item-option-selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.ant-select-item-option-active {
+  background: #f8fafc !important;
+  color: #667eea !important;
+}
+
+/* Modal z-index fixes */
+.ant-modal {
+  z-index: 9999 !important;
+}
+
+.ant-modal-mask {
+  z-index: 9998 !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Admin layout fixes */
+.admin-content {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .admin-content {
+    padding: 16px;
   }
 }
